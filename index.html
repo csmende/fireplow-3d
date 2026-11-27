@@ -2874,6 +2874,18 @@ const _hijet = (() => {
 const { createHijetBadgeTexture, createHeadlightLensTexture, createAmberLensTexture, createMillScaleSteelTextureSet, createTireTreadTextureSet, createDiamondPlateTextureSet } = _textures;
 
 
+/**
+ * High-Detail, True-to-Scale 1995 Daihatsu Hijet S110P 4WD Mini Fire Truck (Shoubusha)
+ * Coordinate System: 1 unit = 1 inch | Y = 0 ground | Z = 0 front axle (+Z forward)
+ *
+ * Official Factory 1995 S110P Dimensions Modeled:
+ * - Overall Length: 129.7" (3,295 mm)  [Z = +23.8" nose crown to Z = -105.9" rear step bumper]
+ * - Overall Width:   54.9" (1,395 mm)  [X = ±27.45" beltline, tapering to ±23.8" roof tumblehome]
+ * - Overall Height:  69.5" (1,765 mm)  [Standard-roof cab crown; fire ladder rack tops at 72.2"]
+ * - Wheelbase:       74.8" (1,900 mm)  [Front axle Z = 0.0", Rear axle Z = -74.8"]
+ * - Track Width:     47.6" Front / 48.0" Rear (1,210 mm / 1,220 mm)
+ * - Tires:           145R12 (21.2" OD, R = 10.6") on stamped 4-lug 12" steel wheels
+ */
 function createHijetModel(params) {
   const root = new THREE.Group();
   root.name = 'HijetS110P';
@@ -2895,7 +2907,7 @@ function createHijetModel(params) {
   const dpTex = createDiamondPlateTextureSet();
 
   const frameSteelMat = new THREE.MeshStandardMaterial({
-    color: 0x2a3038,
+    color: 0x262c34,
     map: steelTex.map,
     roughnessMap: steelTex.roughnessMap,
     bumpMap: steelTex.bumpMap,
@@ -2905,37 +2917,46 @@ function createHijetModel(params) {
   });
 
   const diffAlumMat = new THREE.MeshStandardMaterial({
-    color: 0xb0b8c4,
+    color: 0xb2bac6,
     roughnessMap: steelTex.roughnessMap,
     bumpMap: steelTex.bumpMap,
     bumpScale: 0.14,
     metalness: 0.82,
-    roughness: 0.44,
+    roughness: 0.42,
+  });
+
+  const radCoreMat = new THREE.MeshStandardMaterial({
+    color: 0x1e242c,
+    roughnessMap: steelTex.roughnessMap,
+    bumpMap: steelTex.bumpMap,
+    bumpScale: 0.2,
+    metalness: 0.65,
+    roughness: 0.55,
   });
 
   const rubberTreadMat = new THREE.MeshStandardMaterial({
-    color: 0x1b1e23,
+    color: 0x1a1d22,
     bumpMap: tireTex.bumpMap,
-    bumpScale: 0.32,
+    bumpScale: 0.34,
     roughnessMap: tireTex.roughnessMap,
     metalness: 0.04,
     roughness: 0.9,
   });
 
   const rubberSidewallMat = new THREE.MeshStandardMaterial({
-    color: 0x191c21,
+    color: 0x181b20,
     metalness: 0.05,
     roughness: 0.84,
   });
 
   const rubberBootMat = new THREE.MeshStandardMaterial({
-    color: 0x14171c,
+    color: 0x13161b,
     metalness: 0.08,
-    roughness: 0.72,
+    roughness: 0.74,
   });
 
   const steelRimMat = new THREE.MeshStandardMaterial({
-    color: 0xd4d8de,
+    color: 0xd6dae0,
     metalness: 0.78,
     roughness: 0.28,
   });
@@ -2954,53 +2975,66 @@ function createHijetModel(params) {
     clearcoatRoughness: 0.18,
   });
 
-  // Authentic Automotive Clearcoat Fire-Engine Red Paint!
+  // Authentic Automotive Clearcoat Fire-Engine Red Paint
   const fireRedMat = new THREE.MeshPhysicalMaterial({
-    color: 0xc4121a,
-    metalness: 0.14,
-    roughness: 0.24,
+    color: 0xc6121a,
+    metalness: 0.12,
+    roughness: 0.22,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.09,
-    reflectivity: 0.9,
+    clearcoatRoughness: 0.08,
+    reflectivity: 0.92,
     transparent: false,
     opacity: 1.0,
+    side: THREE.DoubleSide,
   });
 
   // Slightly satin red for stamped inner front valance behind removed bumper
   const valanceRedMat = new THREE.MeshPhysicalMaterial({
     color: 0xb8161d,
-    metalness: 0.16,
-    roughness: 0.38,
+    metalness: 0.14,
+    roughness: 0.36,
     clearcoat: 0.45,
-    clearcoatRoughness: 0.25,
+    clearcoatRoughness: 0.24,
     transparent: false,
     opacity: 1.0,
   });
 
-  // Molded charcoal-grey automotive plastic bezels & mirrors
+  // Inner wheelwell / cab underside dark undercoat
+  const undercoatMat = new THREE.MeshStandardMaterial({
+    color: 0x14171d,
+    metalness: 0.1,
+    roughness: 0.88,
+    transparent: false,
+    opacity: 1.0,
+  });
+
+  // Molded charcoal-grey automotive plastic bezels, gaskets & mirrors
   const darkTrimMat = new THREE.MeshStandardMaterial({
-    color: 0x262a31,
+    color: 0x252a31,
     metalness: 0.12,
-    roughness: 0.66,
+    roughness: 0.64,
     transparent: false,
     opacity: 1.0,
   });
 
   const seamLineMat = new THREE.MeshStandardMaterial({
-    color: 0x120608,
+    color: 0x140608,
     metalness: 0.1,
-    roughness: 0.9,
+    roughness: 0.92,
+    transparent: false,
+    opacity: 1.0,
   });
 
   const windshieldMat = new THREE.MeshPhysicalMaterial({
     color: 0xdbeafe,
     metalness: 0.08,
-    roughness: 0.06,
+    roughness: 0.05,
     clearcoat: 1.0,
     clearcoatRoughness: 0.04,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.30,
     reflectivity: 1.0,
+    side: THREE.DoubleSide,
   });
 
   const headlightGlassMat = new THREE.MeshPhysicalMaterial({
@@ -3018,7 +3052,7 @@ function createHijetModel(params) {
     emissive: 0xd97706,
     emissiveIntensity: 0.18,
     metalness: 0.1,
-    roughness: 0.16,
+    roughness: 0.15,
     clearcoat: 0.95,
     clearcoatRoughness: 0.08,
   });
@@ -3026,29 +3060,41 @@ function createHijetModel(params) {
   const tailRedLensMat = new THREE.MeshPhysicalMaterial({
     color: 0xdc2626,
     emissive: 0x7f1d1d,
-    emissiveIntensity: 0.2,
+    emissiveIntensity: 0.22,
     roughness: 0.18,
     clearcoat: 0.9,
   });
 
+  const reverseLensMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe2e8f0,
+    roughness: 0.2,
+    clearcoat: 0.9,
+  });
+
   const interiorSeatMat = new THREE.MeshStandardMaterial({
-    color: 0x6b7280,
+    color: 0x767e8a,
     roughness: 0.92,
     metalness: 0.02,
+    transparent: false,
+    opacity: 1.0,
   });
 
   const dashMat = new THREE.MeshStandardMaterial({
-    color: 0x1f2329,
+    color: 0x1d2128,
     roughness: 0.78,
     metalness: 0.06,
+    transparent: false,
+    opacity: 1.0,
   });
 
   const diamondStepMat = new THREE.MeshStandardMaterial({
     color: 0xcbd5e1,
     bumpMap: dpTex.bumpMap,
-    bumpScale: 0.2,
+    bumpScale: 0.22,
     metalness: 0.85,
-    roughness: 0.32,
+    roughness: 0.30,
+    transparent: false,
+    opacity: 1.0,
   });
 
   const sandbagMat = new THREE.MeshStandardMaterial({
@@ -3062,6 +3108,7 @@ function createHijetModel(params) {
     transparent: true,
     metalness: 0.78,
     roughness: 0.22,
+    depthWrite: false,
   });
 
   // --- PROCEDURAL GEOMETRY HELPERS ---
@@ -3076,7 +3123,6 @@ function createHijetModel(params) {
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), segs, wireRadius, 8, false);
   }
 
-  // Sculpted Accordion Rubber Boot (CV axles & steering rack bellows!)
   function buildAccordionBoot(length, rMin, rMax, ribs = 6) {
     const pts = [];
     const steps = ribs * 4;
@@ -3092,25 +3138,137 @@ function createHijetModel(params) {
     return geo;
   }
 
-  // Sculpted Realistic 145R12 Tire + Stamped 4-Lug Steel Wheel
+  /**
+   * Builds a smooth curved surface patch from a 2D grid of THREE.Vector3 points [row][col].
+   * Always emits single consistent winding so computeVertexNormals() produces crisp unit normals!
+   */
+  function buildSurfaceGrid(grid, flipWinding = false) {
+    const rows = grid.length;
+    const cols = grid[0].length;
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const p = grid[r][c];
+        positions.push(p.x, p.y, p.z);
+        uvs.push(c / (cols - 1), r / (rows - 1));
+      }
+    }
+    for (let r = 0; r < rows - 1; r++) {
+      for (let c = 0; c < cols - 1; c++) {
+        const a = r * cols + c;
+        const b = a + 1;
+        const d = (r + 1) * cols + c;
+        const e = d + 1;
+        if (flipWinding) {
+          indices.push(a, e, b, a, d, e);
+        } else {
+          indices.push(a, b, e, a, e, d);
+        }
+      }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  /**
+   * Builds a rounded rectangle THREE.Shape centered at (0,0).
+   */
+  function makeRoundedRectShape(w, h, r) {
+    const hw = w / 2;
+    const hh = h / 2;
+    const cr = Math.min(r, hw * 0.9, hh * 0.9);
+    const s = new THREE.Shape();
+    s.moveTo(-hw + cr, -hh);
+    s.lineTo(hw - cr, -hh);
+    s.quadraticCurveTo(hw, -hh, hw, -hh + cr);
+    s.lineTo(hw, hh - cr);
+    s.quadraticCurveTo(hw, hh, hw - cr, hh);
+    s.lineTo(-hw + cr, hh);
+    s.quadraticCurveTo(-hw, hh, -hw, hh - cr);
+    s.lineTo(-hw, -hh + cr);
+    s.quadraticCurveTo(-hw, -hh, -hw + cr, -hh);
+    return s;
+  }
+
+  /**
+   * Builds a sculpted, rounded-corner thick automotive pillar along a 3D curve.
+   */
+  function addSweptPillar(parent, pts, rx, rz, mat, segs = 16) {
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const frames = curve.computeFrenetFrames(segs, false);
+    const ringSegs = 12;
+    const grid = [];
+    for (let i = 0; i <= segs; i++) {
+      const t = i / segs;
+      const p = curve.getPoint(t);
+      const n = frames.normals[i];
+      const b = frames.binormals[i];
+      const ring = [];
+      for (let j = 0; j <= ringSegs; j++) {
+        const ang = (j / ringSegs) * Math.PI * 2;
+        const ca = Math.cos(ang);
+        const sa = Math.sin(ang);
+        // Superellipse exponent 0.72 gives crisp automotive rounded-rectangular pillar profile
+        const sx = Math.sign(ca) * Math.pow(Math.abs(ca), 0.72) * rx;
+        const sz = Math.sign(sa) * Math.pow(Math.abs(sa), 0.72) * rz;
+        ring.push(
+          new THREE.Vector3()
+            .copy(p)
+            .addScaledVector(n, sx)
+            .addScaledVector(b, sz)
+        );
+      }
+      grid.push(ring);
+    }
+    const mesh = new THREE.Mesh(buildSurfaceGrid(grid, false), mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  /**
+   * Builds a clean wheel-arch flare molding tube strictly in the YZ plane (zero Euler ambiguity).
+   */
+  function buildWheelArchFlare(xPos, zCenter, yCenter, radius, startAng, endAng, tubeR, mat) {
+    const pts = [];
+    const steps = 22;
+    for (let i = 0; i <= steps; i++) {
+      const a = THREE.MathUtils.lerp(startAng, endAng, i / steps);
+      pts.push(new THREE.Vector3(xPos, yCenter + Math.sin(a) * radius, zCenter + Math.cos(a) * radius));
+    }
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), steps, tubeR, 8, false), mat);
+    mesh.castShadow = true;
+    return mesh;
+  }
+
+  // Sculpted Realistic 145R12 Kei Tire (21.2" OD, R=10.6") + Stamped 4-Lug 12" Steel Wheel
   function buildSculptedTireAndWheel(x, z, side) {
     const g = new THREE.Group();
-    g.position.set(x, 10.75, z);
+    const tireR = 10.6;
+    g.position.set(x, tireR, z);
 
-    // Rounded profile tire carcass (10.75" outer radius, 6.2" bead radius, 5.7" width)
-    const halfW = 2.85;
+    const halfW = 2.8;
     const tirePts = [
-      new THREE.Vector2(6.05, -halfW * 0.78),
-      new THREE.Vector2(7.6, -halfW * 0.98),
-      new THREE.Vector2(9.4, -halfW),
-      new THREE.Vector2(10.45, -halfW * 0.88),
-      new THREE.Vector2(10.75, -halfW * 0.62),
-      new THREE.Vector2(10.78, 0),
-      new THREE.Vector2(10.75, halfW * 0.62),
-      new THREE.Vector2(10.45, halfW * 0.88),
-      new THREE.Vector2(9.4, halfW),
-      new THREE.Vector2(7.6, halfW * 0.98),
-      new THREE.Vector2(6.05, halfW * 0.78),
+      new THREE.Vector2(5.95, -halfW * 0.78),
+      new THREE.Vector2(7.5, -halfW * 0.98),
+      new THREE.Vector2(9.25, -halfW),
+      new THREE.Vector2(10.3, -halfW * 0.87),
+      new THREE.Vector2(10.58, -halfW * 0.60),
+      new THREE.Vector2(10.62, 0),
+      new THREE.Vector2(10.58, halfW * 0.60),
+      new THREE.Vector2(10.3, halfW * 0.87),
+      new THREE.Vector2(9.25, halfW),
+      new THREE.Vector2(7.5, halfW * 0.98),
+      new THREE.Vector2(5.95, halfW * 0.78),
     ];
     const tireGeo = new THREE.LatheGeometry(tirePts, 36);
     tireGeo.rotateZ(Math.PI / 2);
@@ -3119,25 +3277,24 @@ function createHijetModel(params) {
     tireMesh.receiveShadow = true;
     g.add(tireMesh);
 
-    // Outer tread band with crisp tread-block bump map
     const treadBand = new THREE.Mesh(
-      new THREE.CylinderGeometry(10.79, 10.79, halfW * 1.45, 36, 1, true),
+      new THREE.CylinderGeometry(10.64, 10.64, halfW * 1.44, 36, 1, true),
       rubberTreadMat
     );
     treadBand.rotation.z = Math.PI / 2;
     g.add(treadBand);
 
-    // Dished stamped steel 12" wheel rim (LatheGeometry)
+    // Dished stamped steel 12" wheel rim
     const rimPts = [
-      new THREE.Vector2(1.6, 1.3),
-      new THREE.Vector2(3.8, 1.1),
-      new THREE.Vector2(4.7, 0.2),
-      new THREE.Vector2(5.4, 1.6),
-      new THREE.Vector2(6.25, 2.25),
-      new THREE.Vector2(6.25, -2.25),
-      new THREE.Vector2(5.2, -2.0),
-      new THREE.Vector2(3.6, -0.5),
-      new THREE.Vector2(1.6, -0.5),
+      new THREE.Vector2(1.55, 1.25),
+      new THREE.Vector2(3.75, 1.05),
+      new THREE.Vector2(4.65, 0.25),
+      new THREE.Vector2(5.35, 1.55),
+      new THREE.Vector2(6.15, 2.2),
+      new THREE.Vector2(6.15, -2.2),
+      new THREE.Vector2(5.1, -1.95),
+      new THREE.Vector2(3.55, -0.5),
+      new THREE.Vector2(1.55, -0.5),
     ];
     const rimGeo = new THREE.LatheGeometry(rimPts, 28);
     rimGeo.rotateZ(side < 0 ? Math.PI / 2 : -Math.PI / 2);
@@ -3145,34 +3302,39 @@ function createHijetModel(params) {
     rimMesh.castShadow = true;
     g.add(rimMesh);
 
-    // 4× Lug Nuts + Center Bearing Hub Cap on outward face
     const outDir = side < 0 ? -1 : 1;
-    const centerCap = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.45, 1.65, 1.5, 18),
-      darkTrimMat
-    );
+    // 8× stamped ventilation slots on 12" Kei steel wheel face
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      const slot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.25, 10), undercoatMat);
+      slot.rotation.z = Math.PI / 2;
+      slot.scale.set(1, 1, 1.45);
+      slot.position.set(outDir * 0.92, Math.cos(a) * 4.35, Math.sin(a) * 4.35);
+      g.add(slot);
+    }
+
+    const centerCap = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.6, 1.45, 18), darkTrimMat);
     centerCap.rotation.z = Math.PI / 2;
-    centerCap.position.x = outDir * 1.7;
+    centerCap.position.x = outDir * 1.65;
     g.add(centerCap);
 
     for (let i = 0; i < 4; i++) {
       const a = (i * Math.PI) / 2 + Math.PI / 4;
       const lug = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.85, 6), chromeMat);
       lug.rotation.z = Math.PI / 2;
-      lug.position.set(outDir * 1.35, Math.cos(a) * 2.5, Math.sin(a) * 2.5);
+      lug.position.set(outDir * 1.32, Math.cos(a) * 2.45, Math.sin(a) * 2.45);
       g.add(lug);
     }
 
-    // Brake rotor / drum inboard
-    const rotor = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, 0.85, 22), diffAlumMat);
+    const rotor = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 0.85, 22), diffAlumMat);
     rotor.rotation.z = Math.PI / 2;
-    rotor.position.x = -outDir * 1.9;
+    rotor.position.x = -outDir * 1.85;
     g.add(rotor);
 
     return g;
   }
 
-  // --- PARAMETRIC LADDER FRAME RAILS ---
+  // --- PARAMETRIC S110P LADDER FRAME RAILS ---
   const railGroup = new THREE.Group();
   chassisGroup.add(railGroup);
 
@@ -3183,8 +3345,8 @@ function createHijetModel(params) {
     const railH = 2.5;
     const railY = 15.75; // bottom at 14.5", top at 17.0"
     const railCenterX = frameOuterW / 2 - railW / 2;
-    const railLen = 120.5;
-    const railCenterZ = (20.5 - 100.0) / 2;
+    const railLen = 123.0;
+    const railCenterZ = (20.5 - 102.5) / 2;
 
     for (const side of [-1, 1]) {
       const x = side * railCenterX;
@@ -3201,7 +3363,6 @@ function createHijetModel(params) {
       };
       railGroup.add(rail);
 
-      // Stamped front bumper horn flange plate at Z = +20.5"
       const hornFlange = new THREE.Mesh(
         new THREE.BoxGeometry(railW + 0.9, railH + 0.9, 0.35),
         frameSteelMat
@@ -3211,7 +3372,6 @@ function createHijetModel(params) {
     }
 
     const innerSpan = frameOuterW - railW * 2;
-    // Front suspension crossmember
     const frontXmem = new THREE.Mesh(
       new THREE.BoxGeometry(innerSpan + 2.0, 2.4, 3.8),
       frameSteelMat
@@ -3220,7 +3380,6 @@ function createHijetModel(params) {
     frontXmem.castShadow = true;
     railGroup.add(frontXmem);
 
-    // Mid-chassis tubular/channel crossmember (Z = -11.5", rear anchor for kicker struts)
     const midXmem = new THREE.Mesh(
       new THREE.BoxGeometry(innerSpan + 1.5, 2.2, 2.8),
       frameSteelMat
@@ -3236,24 +3395,56 @@ function createHijetModel(params) {
     };
     railGroup.add(midXmem);
 
-    for (const zPos of [-44, -74.8, -98]) {
+    for (const zPos of [-44, -74.8, -100]) {
       const xm = new THREE.Mesh(new THREE.BoxGeometry(innerSpan + 1.5, 2.0, 2.2), frameSteelMat);
       xm.position.set(0, 15.6, zPos);
       railGroup.add(xm);
     }
 
-    // Left-front factory tow-hook / lower frame horn visible on right side of user's photo!
+    // Left-front factory tow-hook / lower frame horn visible on passenger-left of shop photo
     const towBracket = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.4, 3.2), frameSteelMat);
-    towBracket.position.set(railCenterX, 12.6, 17.2);
+    towBracket.position.set(railCenterX, 13.2, 17.5);
     railGroup.add(towBracket);
 
     const towLoop = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.32, 10, 18), frameSteelMat);
     towLoop.rotation.y = Math.PI / 2;
-    towLoop.position.set(railCenterX, 10.6, 17.5);
+    towLoop.position.set(railCenterX, 11.2, 17.8);
     railGroup.add(towLoop);
   }
 
-  // --- DETAILED 4WD DRIVETRAIN & SUSPENSION ---
+  // --- DETAILED 4WD DRIVETRAIN, LOW FRONT RADIATOR & SUSPENSION ---
+  // Low Front-Mounted S110P Radiator Core (Keep-Out Zone behind lower valance!)
+  const radGroup = new THREE.Group();
+  const radCore = new THREE.Mesh(new THREE.BoxGeometry(17.5, 9.5, 2.1), radCoreMat);
+  radCore.position.set(0, 20.8, 16.4);
+  radCore.userData.partInfo = {
+    id: 'HIJET-RADIATOR',
+    name: 'S110P Front-Mounted Radiator & Lower Hose (Keep-Out Zone)',
+    material: 'Aluminum/Copper Fin Core + Lower Coolant Hose & Drain Petcock',
+    dimensions: 'Tucked low behind front valance between frame rails (Z ≈ +16.4", Y ≈ 16"–25.5")',
+    notes: 'S110P CLEARANCE CHECK: Keep Part B front cross-tie and Part C upper gussets clear of the lower radiator tank, lower hose, drain cock, and front cooling airflow.',
+  };
+  radGroup.add(radCore);
+
+  const lowerRadHose = new THREE.Mesh(
+    new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(6.8, 16.6, 15.6),
+        new THREE.Vector3(6.2, 14.8, 12.2),
+        new THREE.Vector3(4.5, 14.2, 4.0),
+      ]),
+      14,
+      0.72,
+      10,
+      false
+    ),
+    rubberBootMat
+  );
+  lowerRadHose.userData.partInfo = radCore.userData.partInfo;
+  radGroup.add(lowerRadHose);
+  drivetrainGroup.add(radGroup);
+
+  // 4WD Front Differential
   const diffGroup = new THREE.Group();
   diffGroup.position.set(-2.5, 10.6, 1.5);
   const diffBody = new THREE.Mesh(new THREE.SphereGeometry(3.55, 22, 16), diffAlumMat);
@@ -3268,7 +3459,6 @@ function createHijetModel(params) {
   };
   diffGroup.add(diffBody);
 
-  // Cast aluminum cooling ribs & flange bolts on diff
   for (let i = -2; i <= 2; i++) {
     const rib = new THREE.Mesh(new THREE.BoxGeometry(0.32, 5.4, 5.4), diffAlumMat);
     rib.position.set(i * 1.15, 0, 0.25);
@@ -3290,17 +3480,17 @@ function createHijetModel(params) {
       frameSteelMat
     );
     cvShaft.rotation.z = Math.PI / 2;
-    cvShaft.position.set(midX, 10.75, 0.3);
+    cvShaft.position.set(midX, 10.6, 0.3);
     drivetrainGroup.add(cvShaft);
 
     for (const bx of [side * 7.2, side * 16.2]) {
       const boot = new THREE.Mesh(cvBootGeo, rubberBootMat);
-      boot.position.set(bx, 10.75, 0.3);
+      boot.position.set(bx, 10.6, 0.3);
       drivetrainGroup.add(boot);
     }
   }
 
-  // Rack-and-Pinion Steering Gear with Accordion Tie-Rod Bellows (visible in user photo!)
+  // Rack-and-Pinion Steering Gear with Accordion Tie-Rod Bellows
   const rackGroup = new THREE.Group();
   rackGroup.position.set(0, 12.1, 6.2);
   const rackTube = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 22, 16), diffAlumMat);
@@ -3326,426 +3516,822 @@ function createHijetModel(params) {
     tieRod.position.set(side * 17.6, -0.4, -2.0);
     rackGroup.add(tieRod);
   }
-  const steerShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 14, 12), frameSteelMat);
-  steerShaft.position.set(-10.5, 5.5, 2.5);
+  const steerShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 16, 12), frameSteelMat);
+  steerShaft.position.set(-10.5, 6.5, 2.5);
   steerShaft.rotation.x = 0.42;
   rackGroup.add(steerShaft);
   drivetrainGroup.add(rackGroup);
 
-  // MacPherson Struts + Blue HD/Super-Duty Front Coil Springs + Lower Control Arms
+  // MacPherson Struts + Blue HD/Super-Duty Front Coil Springs + Lower Control Arms + S110P Tension/Radius Rods
   const springGeom = buildCoilSpringGeometry(2.15, 9.6, 7.0, 0.34);
   const coilMeshes = [];
   for (const side of [-1, 1]) {
-    const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 15.8, 16), frameSteelMat);
-    strut.position.set(side * 17.8, 18.8, 0);
-    strut.rotation.z = side * 0.14;
+    const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 16.5, 16), frameSteelMat);
+    strut.position.set(side * 17.8, 19.2, 0);
+    strut.rotation.z = side * 0.13;
     drivetrainGroup.add(strut);
 
     const perch = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.2, 0.6, 18), frameSteelMat);
     perch.position.set(side * 17.4, 14.3, 0);
-    perch.rotation.z = side * 0.14;
+    perch.rotation.z = side * 0.13;
     drivetrainGroup.add(perch);
 
     const coil = new THREE.Mesh(springGeom, hdSpringMat);
     coil.position.set(side * 17.5, 14.4, 0);
-    coil.rotation.z = side * 0.14;
+    coil.rotation.z = side * 0.13;
     coil.userData.partInfo = {
       id: 'UPGRADE-HD-SPRINGS',
       name: 'Aftermarket 350 lb/in Front Coil Springs (Owner Setup)',
       material: 'Heavy-Duty / Super-Duty 2.5" ID Aftermarket Coils on Stock S110P Struts',
-      dimensions: '350 lb/in per side (~0.8"–0.9" drop w/ 680LT plow; stock S110P is ~115–130 lb/in)',
-      notes: '350 lb/in handles a Blizzard LT plow cleanly. Verify shorter free length (~8"–10") to avoid unloaded strut top-out & steep CV angles, seat flat-ended coils on flat perches or 2.5" threaded sleeves, and check coil bind vs. bump stop.',
+      dimensions: '350 lb/in per side (~0.8"–0.9" drop w/ 680UTV plow; stock S110P is ~115–130 lb/in)',
+      notes: 'Install & settle 350 lb/in springs FIRST before cutting Part C drop hangers! Verify shorter free length (~8"–10") to avoid unloaded strut top-out & steep CV angles, seat flat ends on flat perches or 2.5" threaded sleeves, and check coil bind vs. bump stop.',
     };
     coilMeshes.push(coil);
     drivetrainGroup.add(coil);
 
     const lca = new THREE.Mesh(new THREE.BoxGeometry(9.2, 1.1, 2.2), frameSteelMat);
-    lca.position.set(side * 15.5, 10.6, 0);
+    lca.position.set(side * 15.5, 10.5, 0);
     drivetrainGroup.add(lca);
 
-    const radRod = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 12.2, 10), frameSteelMat);
+    // S110P Longitudinal Tension/Radius Rod (Strut Bar) — Keep-Out Zone for Part D kickers
+    const radRod = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 12.6, 10), frameSteelMat);
     radRod.rotation.x = Math.PI / 2;
-    radRod.rotation.y = side * -0.4;
-    radRod.position.set(side * 15.5, 11.4, 5.2);
+    radRod.rotation.y = side * -0.36;
+    radRod.position.set(side * 15.6, 11.4, 5.4);
+    radRod.userData.partInfo = {
+      id: 'HIJET-RADIUS-RODS',
+      name: 'S110P Front Tension / Radius Rods (Keep-Out Zone)',
+      material: 'Forged Steel Longitudinal Strut Bars + Rubber Frame Bushings',
+      dimensions: 'Spans from lower control arms forward to front chassis crossmember brackets',
+      notes: 'S110P CLEARANCE CHECK: Route Part D diagonal kicker struts cleanly clear of the radius-rod frame brackets and rubber bushing mounts.',
+    };
     drivetrainGroup.add(radRod);
   }
 
   // Rear solid live axle & multi-leaf spring packs (S110P Wheelbase = 74.8" / 1,900 mm)
-  const rearAxle = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.55, 44.4, 16), frameSteelMat);
+  const rearAxle = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.55, 44.6, 16), frameSteelMat);
   rearAxle.rotation.z = Math.PI / 2;
-  rearAxle.position.set(0, 10.75, -74.8);
+  rearAxle.position.set(0, 10.6, -74.8);
   drivetrainGroup.add(rearAxle);
 
-  const rearDiff = new THREE.Mesh(new THREE.SphereGeometry(3.9, 18, 14), frameSteelMat);
-  rearDiff.position.set(0, 10.75, -74.8);
+  const rearDiff = new THREE.Mesh(new THREE.SphereGeometry(3.85, 18, 14), frameSteelMat);
+  rearDiff.position.set(0, 10.6, -74.8);
   drivetrainGroup.add(rearDiff);
 
   for (const side of [-1, 1]) {
     for (let li = 0; li < 3; li++) {
       const leaf = new THREE.Mesh(
-        new THREE.BoxGeometry(2.1, 0.36, 35 - li * 6),
+        new THREE.BoxGeometry(2.1, 0.36, 36 - li * 6),
         frameSteelMat
       );
-      leaf.position.set(side * 13.5, 12.5 - li * 0.4, -74.8);
+      leaf.position.set(side * 13.5, 12.4 - li * 0.4, -74.8);
       drivetrainGroup.add(leaf);
     }
   }
 
-  // Four Sculpted Wheels & Tires (S110P Track: 47.6" front / 48.0" rear, WB: 74.8")
+  // Four Sculpted 145R12 Wheels & Tires (S110P Track: 47.6" front / 48.0" rear, WB: 74.8")
   drivetrainGroup.add(buildSculptedTireAndWheel(-23.8, 0, -1));
   drivetrainGroup.add(buildSculptedTireAndWheel(23.8, 0, 1));
   drivetrainGroup.add(buildSculptedTireAndWheel(-24.0, -74.8, -1));
   drivetrainGroup.add(buildSculptedTireAndWheel(24.0, -74.8, 1));
 
   // =========================================================================
-  // SCULPTED 1995 DAIHATSU HIJET S110P CAB & FIRE TRUCK (SHOUBUSHA) BODY
+  // TRUE-TO-SCALE 1995 DAIHATSU HIJET S110P SCULPTED CAB (69.5" TALL, 54.9" WIDE)
+  // Authentic curved nose, beltline-to-roof tumblehome, rounded windshield corners,
+  // stepped door beltline, and Shoubusha rear fire utility body with rear wheel arches!
   // =========================================================================
-  const cabW = 54.9;
+  const halfBeltW = 27.45; // 54.9" total beltline width
+  const halfRoofW = 23.8;  // 47.6" roof width (3.65" tumblehome taper per side!)
+  const cabBackZ = -24.5;  // Authentic ~48" cab length
 
-  // Sculpted Lower Cab Tub with front wheel-well arch cutouts & gentle curved front nose
-  // Note: bevelSize = 1.1 adds +1.1" outward on all profile edges, so nose at x=21.3 -> outer face Z=+22.4"
-  const lowerCabShape = new THREE.Shape();
-  lowerCabShape.moveTo(-20.8, 17.6);
-  lowerCabShape.lineTo(-11.8, 17.6);
-  lowerCabShape.absarc(0, 11.2, 12.2, Math.PI - 0.54, 0.54, true);
-  lowerCabShape.lineTo(12.0, 17.6);
-  lowerCabShape.lineTo(14.5, 25.4);
-  lowerCabShape.lineTo(20.9, 25.8);
-  lowerCabShape.quadraticCurveTo(21.4, 32.0, 20.6, 38.2);
-  lowerCabShape.lineTo(-20.8, 38.2);
-  lowerCabShape.closePath();
-
-  const lowerCabGeo = new THREE.ExtrudeGeometry(lowerCabShape, {
-    depth: cabW - 3.4,
-    bevelEnabled: true,
-    bevelThickness: 1.7,
-    bevelSize: 1.1,
-    bevelSegments: 5,
-    curveSegments: 14,
-  });
-  lowerCabGeo.rotateY(-Math.PI / 2);
-  lowerCabGeo.translate((cabW - 3.4) / 2, 0, 0);
-
-  const lowerCabMesh = new THREE.Mesh(lowerCabGeo, fireRedMat);
-  lowerCabMesh.castShadow = true;
-  lowerCabMesh.receiveShadow = true;
-  cabGroup.add(lowerCabMesh);
-
-  // Stamped Lower Front Valance (Bumper Removed — recessed behind upper nose, matches user's photo!)
-  const valanceLeft = new THREE.Mesh(new THREE.BoxGeometry(19.2, 10.2, 1.3), valanceRedMat);
-  valanceLeft.position.set(-16.8, 20.6, 21.0);
-  valanceLeft.castShadow = true;
-  cabGroup.add(valanceLeft);
-
-  const valanceRight = new THREE.Mesh(new THREE.BoxGeometry(19.2, 10.2, 1.3), valanceRedMat);
-  valanceRight.position.set(16.8, 20.6, 21.0);
-  valanceRight.castShadow = true;
-  cabGroup.add(valanceRight);
-
-  const valanceCenterBridge = new THREE.Mesh(new THREE.BoxGeometry(16.4, 5.2, 1.3), valanceRedMat);
-  valanceCenterBridge.position.set(0, 23.2, 21.0);
-  cabGroup.add(valanceCenterBridge);
-
-  const valanceRib = new THREE.Mesh(new THREE.BoxGeometry(51.5, 0.85, 0.45), valanceRedMat);
-  valanceRib.position.set(0, 24.4, 21.75);
-  cabGroup.add(valanceRib);
-
-  // Detailed Round Black Horn Left-of-Center (exact position in photo!)
-  const hornDish = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.4, 1.2, 24), darkTrimMat);
-  hornDish.rotation.x = Math.PI / 2;
-  hornDish.position.set(-3.2, 20.4, 22.0);
-  cabGroup.add(hornDish);
-
-  const hornNut = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.45, 8), chromeMat);
-  hornNut.rotation.x = Math.PI / 2;
-  hornNut.position.set(-3.2, 20.4, 22.1);
-  cabGroup.add(hornNut);
-
-  for (const side of [-1, 1]) {
-    const wirePts = [
-      new THREE.Vector3(side * 22.5, 22.0, 21.75),
-      new THREE.Vector3(side * 20.0, 19.6, 22.15),
-      new THREE.Vector3(side * 16.5, 20.2, 21.95),
-    ];
-    const wire = new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wirePts), 12, 0.14, 6, false),
-      darkTrimMat
-    );
-    cabGroup.add(wire);
+  // Helper: S110P front nose horizontal crown & vertical profile z(x, y) for y in [27.5, 42.2]
+  function noseZ(x, y) {
+    const t = THREE.MathUtils.clamp((y - 27.5) / (42.2 - 27.5), 0, 1);
+    // Slight forward bulge at headlight beltline (Y ~ 32.5"), rolling gracefully back to cowl (Z=20.6")
+    const baseZ = 22.8 + Math.sin(t * Math.PI * 0.82) * 0.75 - Math.pow(t, 1.85) * 2.55;
+    const xn = Math.min(1, Math.abs(x) / halfBeltW);
+    // Gentle left-to-right convex bow (+0.85" at center, wrapping softly into front corners!)
+    const bow = (1 - Math.pow(xn, 2.2)) * 0.95 - Math.pow(xn, 4.5) * 1.15;
+    return baseZ + bow;
   }
 
-  // Horizontal Body Character Line & Recessed Headlight Assemblies (Early 1994-96 S110P!)
-  const noseTrimLine = new THREE.Mesh(new THREE.BoxGeometry(cabW - 1.2, 0.36, 0.3), seamLineMat);
-  noseTrimLine.position.set(0, 34.8, 22.45);
-  cabGroup.add(noseTrimLine);
+  function noseHalfW(y) {
+    const t = THREE.MathUtils.clamp((y - 27.5) / (42.2 - 27.5), 0, 1);
+    return halfBeltW - Math.pow(t, 1.8) * 0.55;
+  }
 
-  for (const side of [-1, 1]) {
-    const bezelShape = new THREE.Shape();
-    bezelShape.moveTo(-6.5, -3.0);
-    bezelShape.lineTo(6.5, -3.0);
-    bezelShape.lineTo(6.5, 3.0);
-    bezelShape.lineTo(-6.5, 3.0);
-    bezelShape.closePath();
-    const bezelGeo = new THREE.ExtrudeGeometry(bezelShape, {
-      depth: 1.0,
+  // 1. SCULPTED CURVED FRONT NOSE PANEL (Y = 27.5" to 42.2", smooth convex automotive sheet metal!)
+  {
+    const rows = 14;
+    const cols = 28;
+    const grid = [];
+    for (let r = 0; r <= rows; r++) {
+      const y = THREE.MathUtils.lerp(27.5, 42.2, r / rows);
+      const hw = noseHalfW(y);
+      const rowPts = [];
+      for (let c = 0; c <= cols; c++) {
+        const u = (c / cols) * 2 - 1; // -1..+1
+        const x = u * hw;
+        const z = noseZ(x, y);
+        rowPts.push(new THREE.Vector3(x, y, z));
+      }
+      grid.push(rowPts);
+    }
+    const frontNose = new THREE.Mesh(buildSurfaceGrid(grid, false), fireRedMat);
+    frontNose.castShadow = true;
+    frontNose.receiveShadow = true;
+    cabGroup.add(frontNose);
+
+    // Sculpted horizontal body character crease just above headlights (Y = 36.2", exact match to photo!)
+    const creasePts = [];
+    for (let c = 0; c <= 24; c++) {
+      const u = (c / 24) * 2 - 1;
+      const x = u * (noseHalfW(36.2) - 0.15);
+      creasePts.push(new THREE.Vector3(x, 36.2, noseZ(x, 36.2) + 0.08));
+    }
+    const creaseMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(creasePts), 28, 0.14, 6, false),
+      seamLineMat
+    );
+    cabGroup.add(creaseMesh);
+
+    // Lower nose lip trim right above bumper-removed valance (Y = 27.5")
+    const lipPts = [];
+    for (let c = 0; c <= 24; c++) {
+      const u = (c / 24) * 2 - 1;
+      const x = u * (halfBeltW - 0.2);
+      lipPts.push(new THREE.Vector3(x, 27.55, noseZ(x, 27.55) + 0.05));
+    }
+    const lipMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lipPts), 24, 0.22, 6, false),
+      valanceRedMat
+    );
+    cabGroup.add(lipMesh);
+  }
+
+  // 2. LOWER CAB SIDE PANELS & DOORS WITH REAL FRONT WHEEL-ARCH CUTOUTS + FLARED LIPS
+  {
+    const sideShape = new THREE.Shape();
+    // Shape coords: sx = Z (front = +22, rear = -24.5), sy = Y (bottom = 17.6, beltline = 42.2)
+    sideShape.moveTo(cabBackZ, 17.6);
+    sideShape.lineTo(-12.2, 17.6);
+    // Authentic rounded front wheel-arch opening centered at (Z=0, Y=10.6), R=12.6"
+    sideShape.absarc(0, 10.6, 12.6, Math.PI - 0.58, 0.52, true);
+    sideShape.lineTo(13.2, 17.8);
+    sideShape.lineTo(14.8, 27.5);
+    sideShape.lineTo(21.65, 27.5);
+    sideShape.quadraticCurveTo(21.9, 34.5, 19.65, 42.2);
+    sideShape.lineTo(cabBackZ, 42.2);
+    sideShape.closePath();
+
+    const sideExtrude = new THREE.ExtrudeGeometry(sideShape, {
+      depth: 1.5,
       bevelEnabled: true,
-      bevelThickness: 0.25,
+      bevelThickness: 0.55,
+      bevelSize: 0.45,
+      bevelSegments: 4,
+      curveSegments: 18,
+    });
+    // Rotate so shape X -> world Z, shape Y -> world Y, extrude depth -> world X
+    sideExtrude.rotateY(-Math.PI / 2);
+
+    for (const side of [-1, 1]) {
+      const panel = new THREE.Mesh(sideExtrude, fireRedMat);
+      panel.position.x = side < 0 ? -halfBeltW + 2.05 : halfBeltW - 0.55;
+      panel.castShadow = true;
+      panel.receiveShadow = true;
+      cabGroup.add(panel);
+
+      // Molded wheel-arch fender flare lip (exact YZ-plane semicircular curve)
+      cabGroup.add(
+        buildWheelArchFlare(side * (halfBeltW - 0.15), 0.0, 10.6, 12.65, 0.52, Math.PI - 0.56, 0.48, fireRedMat)
+      );
+
+      // Dark inner front wheelwell drum spanning front (+Z) over top (+Y) to rear (-Z)
+      const wellLiner = new THREE.Mesh(
+        new THREE.CylinderGeometry(12.1, 12.1, 8.8, 22, 1, true, 0.18, Math.PI - 0.36),
+        undercoatMat
+      );
+      wellLiner.rotation.z = Math.PI / 2;
+      wellLiner.position.set(side * 22.8, 10.6, 0);
+      cabGroup.add(wellLiner);
+
+      // Door seam lines (rear vertical seam + lower horizontal rocker step + subtle beltline groove)
+      const doorRearSeam = new THREE.Mesh(new THREE.BoxGeometry(0.16, 23.6, 0.18), seamLineMat);
+      doorRearSeam.position.set(side * (halfBeltW + 0.02), 30.0, -21.2);
+      cabGroup.add(doorRearSeam);
+
+      const doorFrontSeam = new THREE.Mesh(new THREE.BoxGeometry(0.16, 13.8, 0.18), seamLineMat);
+      doorFrontSeam.position.set(side * (halfBeltW + 0.02), 34.8, 13.8);
+      cabGroup.add(doorFrontSeam);
+
+      const beltGroove = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, 41.5), seamLineMat);
+      beltGroove.position.set(side * (halfBeltW + 0.01), 36.2, -2.5);
+      cabGroup.add(beltGroove);
+
+      // Molded black exterior door handle + chrome key lock cylinder
+      const handleRecess = new THREE.Mesh(new THREE.BoxGeometry(0.28, 2.2, 5.2), seamLineMat);
+      handleRecess.position.set(side * (halfBeltW - 0.02), 34.0, -17.2);
+      cabGroup.add(handleRecess);
+
+      const doorHandle = new THREE.Mesh(new THREE.BoxGeometry(0.65, 1.25, 4.4), darkTrimMat);
+      doorHandle.position.set(side * (halfBeltW + 0.16), 34.0, -17.2);
+      cabGroup.add(doorHandle);
+
+      const lockCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.25, 12), chromeMat);
+      lockCyl.rotation.z = Math.PI / 2;
+      lockCyl.position.set(side * (halfBeltW + 0.06), 31.8, -17.8);
+      cabGroup.add(lockCyl);
+
+      // Front rubber mudflap hanging aft of front wheel arch
+      const mudflap = new THREE.Mesh(new THREE.BoxGeometry(6.6, 6.4, 0.35), rubberBootMat);
+      mudflap.position.set(side * 23.6, 11.4, -12.8);
+      cabGroup.add(mudflap);
+    }
+
+    // Cab floor pan & lower rear bulkhead closing the cab tub cleanly
+    const cabFloor = new THREE.Mesh(new THREE.BoxGeometry(halfBeltW * 2 - 4.0, 1.4, 41.0), undercoatMat);
+    cabFloor.position.set(0, 18.2, -4.0);
+    cabGroup.add(cabFloor);
+
+    const lowerRearWall = new THREE.Mesh(new THREE.BoxGeometry(halfBeltW * 2 - 1.2, 24.4, 1.8), fireRedMat);
+    lowerRearWall.position.set(0, 30.0, cabBackZ + 0.9);
+    lowerRearWall.castShadow = true;
+    cabGroup.add(lowerRearWall);
+  }
+
+  // 3. EXPOSED STAMPED RED LOWER FRONT VALANCE (Bumper Removed — matches reference photo!)
+  {
+    const valZ = 21.1;
+    // Left & right valance wings flanking the arched central radiator/diff opening
+    for (const side of [-1, 1]) {
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(17.6, 9.8, 1.1), valanceRedMat);
+      wing.position.set(side * 17.8, 22.8, valZ);
+      wing.castShadow = true;
+      cabGroup.add(wing);
+
+      // Dangling bumper-signal wiring harness pigtails visible on both sides of photo!
+      const wirePts = [
+        new THREE.Vector3(side * 23.2, 25.2, valZ + 0.65),
+        new THREE.Vector3(side * 20.6, 21.2, valZ + 1.05),
+        new THREE.Vector3(side * 16.5, 22.4, valZ + 0.78),
+      ];
+      const wire = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wirePts), 14, 0.14, 6, false),
+        darkTrimMat
+      );
+      cabGroup.add(wire);
+
+      // Bumper bracket mounting bosses
+      const bMount = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.2, 0.9), valanceRedMat);
+      bMount.position.set(side * 11.5, 24.4, valZ + 0.65);
+      cabGroup.add(bMount);
+    }
+
+    // Upper center valance bridge arching cleanly above radiator/diff cutout
+    const centerBridge = new THREE.Mesh(new THREE.BoxGeometry(19.0, 4.4, 1.1), valanceRedMat);
+    centerBridge.position.set(0, 25.5, valZ);
+    cabGroup.add(centerBridge);
+
+    // Horizontal stamped stiffening rib across valance
+    const valanceRib = new THREE.Mesh(new THREE.BoxGeometry(51.8, 0.75, 0.42), valanceRedMat);
+    valanceRib.position.set(0, 26.3, valZ + 0.68);
+    cabGroup.add(valanceRib);
+
+    // Round black horn left-of-center (exact spot in reference photo!)
+    const hornDish = new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.45, 1.25, 24), darkTrimMat);
+    hornDish.rotation.x = Math.PI / 2;
+    hornDish.position.set(-3.6, 22.6, valZ + 1.05);
+    cabGroup.add(hornDish);
+
+    const hornNut = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.5, 8), chromeMat);
+    hornNut.rotation.x = Math.PI / 2;
+    hornNut.position.set(-3.6, 22.6, valZ + 1.12);
+    cabGroup.add(hornNut);
+  }
+
+  // 4. AUTHENTIC EARLY 1994-96 S110P ROUNDED HEADLIGHT ASSEMBLIES, WRAP-AROUND AMBER CORNERS & HIJET BADGE
+  {
+    const bezelShape = makeRoundedRectShape(13.2, 6.2, 1.25);
+    const bezelGeo = new THREE.ExtrudeGeometry(bezelShape, {
+      depth: 1.05,
+      bevelEnabled: true,
+      bevelThickness: 0.28,
       bevelSize: 0.22,
+      bevelSegments: 4,
+    });
+    const lampShape = makeRoundedRectShape(8.3, 5.05, 0.75);
+    const lampGeo = new THREE.ExtrudeGeometry(lampShape, {
+      depth: 0.65,
+      bevelEnabled: true,
+      bevelThickness: 0.14,
+      bevelSize: 0.12,
       bevelSegments: 3,
     });
-    const bezel = new THREE.Mesh(bezelGeo, darkTrimMat);
-    bezel.position.set(side * 19.6, 30.4, 21.85);
-    cabGroup.add(bezel);
-
-    const chromeRim = new THREE.Mesh(new THREE.BoxGeometry(8.5, 5.25, 0.3), chromeMat);
-    chromeRim.position.set(side * 17.8, 30.4, 23.18);
-    cabGroup.add(chromeRim);
-
-    const lamp = new THREE.Mesh(new THREE.BoxGeometry(8.1, 4.85, 0.65), headlightGlassMat);
-    lamp.position.set(side * 17.8, 30.4, 23.12);
-    cabGroup.add(lamp);
-
-    const amber = new THREE.Mesh(new THREE.BoxGeometry(3.4, 5.05, 3.5), amberLensMat);
-    amber.position.set(side * 25.55, 30.4, 21.75);
-    cabGroup.add(amber);
-
-    const doorHandle = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.3, 4.2), darkTrimMat);
-    doorHandle.position.set(side * (cabW / 2 + 0.12), 32.5, -14.5);
-    cabGroup.add(doorHandle);
-
-    const doorSeam = new THREE.Mesh(new THREE.BoxGeometry(0.22, 20.5, 0.22), seamLineMat);
-    doorSeam.position.set(side * (cabW / 2 + 0.04), 28.0, -18.5);
-    cabGroup.add(doorSeam);
-
-    const mudflap = new THREE.Mesh(new THREE.BoxGeometry(6.8, 6.2, 0.35), rubberBootMat);
-    mudflap.position.set(side * 23.5, 11.2, -12.6);
-    cabGroup.add(mudflap);
-  }
-
-  // Prominent Center Chrome/Silver HIJET Badge & Dark Square Daihatsu Emblem Pad
-  const badgePlane = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 3.4), badgeMat);
-  badgePlane.position.set(0, 30.5, 22.62);
-  cabGroup.add(badgePlane);
-
-  const dPad = new THREE.Mesh(new THREE.BoxGeometry(3.1, 2.7, 0.35), darkTrimMat);
-  dPad.position.set(0, 36.2, 22.48);
-  cabGroup.add(dPad);
-
-  // Sculpted Cab Greenhouse (Raked A-Pillars, Black Rubber Windshield Gasket, Clearcoat Glass, Curved Roof)
-  // Windshield glass + black rubber seal surround
-  const wsGasket = new THREE.Mesh(new THREE.BoxGeometry(cabW - 2.6, 21.8, 0.7), darkTrimMat);
-  wsGasket.position.set(0, 50.0, 18.0);
-  wsGasket.rotation.x = -0.30;
-  cabGroup.add(wsGasket);
-
-  const windshield = new THREE.Mesh(new THREE.BoxGeometry(cabW - 5.2, 19.6, 0.9), windshieldMat);
-  windshield.position.set(0, 50.0, 18.05);
-  windshield.rotation.x = -0.30;
-  cabGroup.add(windshield);
-
-  // Rear cab window glass
-  const rearGlass = new THREE.Mesh(new THREE.BoxGeometry(cabW - 8.5, 15.5, 0.6), windshieldMat);
-  rearGlass.position.set(0, 50.2, -21.8);
-  cabGroup.add(rearGlass);
-
-  // Sculpted A-Pillars, B-Pillars, Door Window Frames, Side Mirrors
-  for (const side of [-1, 1]) {
-    const aPillar = new THREE.Mesh(new THREE.BoxGeometry(2.5, 22.8, 2.8), fireRedMat);
-    aPillar.position.set(side * (cabW / 2 - 1.25), 49.8, 17.8);
-    aPillar.rotation.x = -0.30;
-    aPillar.castShadow = true;
-    cabGroup.add(aPillar);
-
-    const bPillar = new THREE.Mesh(new THREE.BoxGeometry(3.2, 22.8, 3.8), fireRedMat);
-    bPillar.position.set(side * (cabW / 2 - 1.6), 50.0, -20.5);
-    bPillar.castShadow = true;
-    cabGroup.add(bPillar);
-
-    // Side window glass slightly rolled up
-    const sideGlass = new THREE.Mesh(new THREE.BoxGeometry(0.45, 17.5, 31.0), windshieldMat);
-    sideGlass.position.set(side * (cabW / 2 - 0.8), 49.0, -2.5);
-    cabGroup.add(sideGlass);
-
-    // Realistic tubular black mirror stalk + molded beveled side mirror housing
-    const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 4.6, 10), darkTrimMat);
-    stalk.rotation.z = Math.PI / 2 - side * 0.32;
-    stalk.position.set(side * (cabW / 2 + 1.8), 44.2, 15.5);
-    cabGroup.add(stalk);
-
-    const mirrorHousing = new THREE.Mesh(new THREE.BoxGeometry(1.8, 7.6, 4.6), darkTrimMat);
-    mirrorHousing.position.set(side * (cabW / 2 + 3.6), 46.8, 14.8);
-    mirrorHousing.castShadow = true;
-    cabGroup.add(mirrorHousing);
-
-    const mirrorGlass = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 6.8), chromeMat);
-    mirrorGlass.rotation.y = Math.PI;
-    mirrorGlass.position.set(side * (cabW / 2 + 3.6), 46.8, 12.45);
-    cabGroup.add(mirrorGlass);
-  }
-
-  // Sculpted Crowned Cab Roof Panel + Drip Rails
-  const roofShape = new THREE.Shape();
-  roofShape.moveTo(-22.2, 0);
-  roofShape.lineTo(14.8, 0);
-  roofShape.quadraticCurveTo(14.5, 2.2, 11.5, 2.6);
-  roofShape.lineTo(-19.5, 2.6);
-  roofShape.quadraticCurveTo(-22.2, 2.2, -22.2, 0);
-  roofShape.closePath();
-  const roofGeo = new THREE.ExtrudeGeometry(roofShape, {
-    depth: cabW - 3.0,
-    bevelEnabled: true,
-    bevelThickness: 1.5,
-    bevelSize: 0.7,
-    bevelSegments: 4,
-  });
-  roofGeo.rotateY(-Math.PI / 2);
-  roofGeo.translate((cabW - 3.0) / 2, 59.8, 0);
-  const roofMesh = new THREE.Mesh(roofGeo, fireRedMat);
-  roofMesh.castShadow = true;
-  cabGroup.add(roofMesh);
-
-  // Twin Detailed RHD Windshield Wipers + Pivot Bases
-  for (const wx of [-12.0, 7.5]) {
-    const pivot = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 0.8, 10), darkTrimMat);
-    pivot.rotation.x = Math.PI / 2;
-    pivot.position.set(wx + 6.5, 39.8, 21.8);
-    cabGroup.add(pivot);
-
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(15.5, 0.55, 0.45), darkTrimMat);
-    arm.position.set(wx, 41.2, 21.4);
-    arm.rotation.z = 0.14;
-    cabGroup.add(arm);
-  }
-
-  // Realistic Interior Cabin Details (Dashboard, RHD Steering Wheel, Twin Grey Cloth Seats & Rounded Headrests!)
-  const dash = new THREE.Mesh(new THREE.BoxGeometry(cabW - 5.0, 7.5, 11.0), dashMat);
-  dash.position.set(0, 38.2, 13.5);
-  cabGroup.add(dash);
-
-  const gaugeHood = new THREE.Mesh(new THREE.BoxGeometry(14.0, 4.2, 6.5), dashMat);
-  gaugeHood.position.set(-12.5, 42.2, 12.0);
-  cabGroup.add(gaugeHood);
-
-  const steerRim = new THREE.Mesh(new THREE.TorusGeometry(6.2, 0.62, 12, 28), dashMat);
-  steerRim.position.set(-12.5, 42.2, 7.5);
-  steerRim.rotation.x = Math.PI / 2 - 0.52;
-  cabGroup.add(steerRim);
-
-  const steerHub = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 1.8, 16), dashMat);
-  steerHub.position.set(-12.5, 42.2, 7.5);
-  steerHub.rotation.x = -0.52;
-  cabGroup.add(steerHub);
-
-  // Interior Rearview Mirror hanging from top windshield header
-  const rvMirror = new THREE.Mesh(new THREE.BoxGeometry(8.5, 2.2, 1.0), dashMat);
-  rvMirror.position.set(0, 57.5, 12.8);
-  cabGroup.add(rvMirror);
-
-  for (const side of [-1, 1]) {
-    // Seat backrest
-    const seatBack = new THREE.Mesh(new THREE.BoxGeometry(17.5, 16.0, 3.8), interiorSeatMat);
-    seatBack.position.set(side * 12.8, 37.5, -13.5);
-    seatBack.rotation.x = -0.1;
-    cabGroup.add(seatBack);
-
-    // Sculpted Rounded Grey Cloth Headrests (exact match to photo!) + Twin Chrome Posts
-    const hrShape = new THREE.Shape();
-    const hw = 4.6;
-    const hh = 3.0;
-    hrShape.moveTo(-hw + 1.4, -hh);
-    hrShape.lineTo(hw - 1.4, -hh);
-    hrShape.quadraticCurveTo(hw, -hh, hw, -hh + 1.4);
-    hrShape.lineTo(hw, hh - 1.4);
-    hrShape.quadraticCurveTo(hw, hh, hw - 1.4, hh);
-    hrShape.lineTo(-hw + 1.4, hh);
-    hrShape.quadraticCurveTo(-hw, hh, -hw, hh - 1.4);
-    hrShape.lineTo(-hw, -hh + 1.4);
-    hrShape.quadraticCurveTo(-hw, -hh, -hw + 1.4, -hh);
-    const hrGeo = new THREE.ExtrudeGeometry(hrShape, {
-      depth: 2.2,
+    const amberShape = makeRoundedRectShape(3.6, 5.35, 0.75);
+    const amberGeo = new THREE.ExtrudeGeometry(amberShape, {
+      depth: 3.6,
       bevelEnabled: true,
-      bevelThickness: 0.75,
+      bevelThickness: 0.22,
+      bevelSize: 0.22,
+      bevelSegments: 4,
+    });
+
+    for (const side of [-1, 1]) {
+      const yaw = side * 0.085; // Follows S110P convex front corner curvature outward!
+      const hlGroup = new THREE.Group();
+      hlGroup.position.set(side * 19.6, 32.3, noseZ(side * 19.6, 32.3) - 0.15);
+      hlGroup.rotation.y = yaw;
+
+      const bezel = new THREE.Mesh(bezelGeo, darkTrimMat);
+      bezel.position.set(0, 0, -0.35);
+      hlGroup.add(bezel);
+
+      const chromeRim = new THREE.Mesh(new THREE.BoxGeometry(8.7, 5.35, 0.28), chromeMat);
+      chromeRim.position.set(side * -1.7, 0, 0.78);
+      hlGroup.add(chromeRim);
+
+      const lamp = new THREE.Mesh(lampGeo, headlightGlassMat);
+      lamp.position.set(side * -1.7, 0, 0.45);
+      hlGroup.add(lamp);
+
+      // Wrap-around rounded amber corner turn signal lens
+      const amber = new THREE.Mesh(amberGeo, amberLensMat);
+      amber.position.set(side * 5.45, 0, -2.55);
+      hlGroup.add(amber);
+
+      cabGroup.add(hlGroup);
+    }
+
+    // Prominent silver HIJET block lettering centered between headlights (exact S110P pre-facelift placement!)
+    const badgePlane = new THREE.Mesh(new THREE.PlaneGeometry(13.8, 3.45), badgeMat);
+    badgePlane.position.set(0, 32.5, noseZ(0, 32.5) + 0.12);
+    cabGroup.add(badgePlane);
+
+    // Dark square Daihatsu emblem pad centered above the horizontal body crease
+    const dPad = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.75, 0.32), darkTrimMat);
+    dPad.position.set(0, 38.2, noseZ(0, 38.2) + 0.05);
+    dPad.rotation.x = -0.14;
+    cabGroup.add(dPad);
+  }
+
+  // 5. TAPERED S110P GREENHOUSE (TRUE TUMBLEHOME!), CURVED A-PILLARS, ROUNDED WINDSHIELD & CROWNED ROOF (Y = 69.5"!)
+  {
+    const cowlY = 42.0;
+    const cowlZ = 20.6;
+    const roofBaseY = 66.8;
+    const roofFrontZ = 12.6;
+    const roofCrownY = 69.5; // True factory 1,765 mm (69.5") cab height!
+
+    // Curved tapered A-pillars (left & right) sweeping smoothly inward and aft!
+    for (const side of [-1, 1]) {
+      const aPts = [
+        new THREE.Vector3(side * (halfBeltW - 1.15), cowlY - 0.6, cowlZ - 0.9),
+        new THREE.Vector3(side * 25.9, 50.0, 18.4),
+        new THREE.Vector3(side * 24.8, 58.6, 15.8),
+        new THREE.Vector3(side * (halfRoofW - 0.8), roofBaseY + 0.2, roofFrontZ + 0.2),
+      ];
+      addSweptPillar(cabGroup, aPts, 1.25, 1.35, fireRedMat, 16);
+
+      // Tapered B-pillars (rear cab corners)
+      const bPts = [
+        new THREE.Vector3(side * (halfBeltW - 1.2), cowlY - 0.6, cabBackZ + 1.4),
+        new THREE.Vector3(side * 25.5, 54.4, cabBackZ + 1.4),
+        new THREE.Vector3(side * (halfRoofW - 0.8), roofBaseY + 0.2, cabBackZ + 1.4),
+      ];
+      addSweptPillar(cabGroup, bPts, 1.45, 1.8, fireRedMat, 12);
+
+      // Upper door roof rail linking A-pillar top to B-pillar top
+      const topRailPts = [
+        new THREE.Vector3(side * (halfRoofW - 0.8), roofBaseY + 0.2, roofFrontZ + 0.2),
+        new THREE.Vector3(side * (halfRoofW - 0.7), roofBaseY + 0.5, -6.0),
+        new THREE.Vector3(side * (halfRoofW - 0.8), roofBaseY + 0.2, cabBackZ + 1.4),
+      ];
+      addSweptPillar(cabGroup, topRailPts, 1.05, 1.1, fireRedMat, 12);
+
+      // Door top window-sill black weatherstrip strip
+      const sillStrip = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.65, 39.5), darkTrimMat);
+      sillStrip.position.set(side * (halfBeltW - 0.6), cowlY + 0.25, -2.5);
+      cabGroup.add(sillStrip);
+
+      // Tapered Side Door Window Glass (tilted inward at exact S110P tumblehome angle!)
+      const sideWinH = roofBaseY - cowlY - 1.8;
+      const tumbleAngle = Math.atan2(halfBeltW - halfRoofW, roofBaseY - cowlY);
+      const sideGlassShape = new THREE.Shape();
+      // Shape X = Z, Shape Y = vertical along glass plane
+      sideGlassShape.moveTo(cabBackZ + 2.8, 0);
+      sideGlassShape.lineTo(18.6, 0);
+      sideGlassShape.lineTo(11.8, sideWinH);
+      sideGlassShape.lineTo(cabBackZ + 2.8, sideWinH);
+      sideGlassShape.closePath();
+
+      const sideGlassGeo = new THREE.ShapeGeometry(sideGlassShape);
+      sideGlassGeo.rotateY(-Math.PI / 2);
+      const sideGlass = new THREE.Mesh(sideGlassGeo, windshieldMat);
+      sideGlass.position.set(side * (halfBeltW - 1.15), cowlY + 0.7, 0);
+      sideGlass.rotation.z = side * tumbleAngle;
+      cabGroup.add(sideGlass);
+
+      // Black molded triangular mirror mounting gusset at front lower window corner
+      const gusShape = new THREE.Shape();
+      gusShape.moveTo(18.6, 0);
+      gusShape.lineTo(14.0, 0);
+      gusShape.lineTo(16.75, 6.2);
+      gusShape.closePath();
+      const gusGeo = new THREE.ExtrudeGeometry(gusShape, { depth: 0.45, bevelEnabled: false });
+      gusGeo.rotateY(-Math.PI / 2);
+      const gusMesh = new THREE.Mesh(gusGeo, darkTrimMat);
+      gusMesh.position.set(side * (halfBeltW - 0.8), cowlY + 0.4, 0);
+      gusMesh.rotation.z = side * tumbleAngle;
+      cabGroup.add(gusMesh);
+
+      // Authentic S110P Black Molded Side Mirrors on Angled Stalks (matches reference photo!)
+      const stalkPts = [
+        new THREE.Vector3(side * (halfBeltW - 0.3), 45.2, 17.6),
+        new THREE.Vector3(side * (halfBeltW + 2.6), 46.0, 17.4),
+        new THREE.Vector3(side * (halfBeltW + 3.4), 48.2, 16.9),
+      ];
+      const stalk = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(stalkPts), 10, 0.34, 8, false),
+        darkTrimMat
+      );
+      cabGroup.add(stalk);
+
+      const mirrorShape = makeRoundedRectShape(4.8, 7.8, 1.1);
+      const mirrorGeo = new THREE.ExtrudeGeometry(mirrorShape, {
+        depth: 1.5,
+        bevelEnabled: true,
+        bevelThickness: 0.35,
+        bevelSize: 0.25,
+        bevelSegments: 3,
+      });
+      const mirrorHousing = new THREE.Mesh(mirrorGeo, darkTrimMat);
+      mirrorHousing.position.set(side * (halfBeltW + 3.8), 51.8, 15.8);
+      mirrorHousing.castShadow = true;
+      cabGroup.add(mirrorHousing);
+
+      const mirrorGlass = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 7.0), chromeMat);
+      mirrorGlass.rotation.y = Math.PI;
+      mirrorGlass.position.set(side * (halfBeltW + 3.8), 51.8, 15.4);
+      cabGroup.add(mirrorGlass);
+    }
+
+    // Curved Rounded-Corner Windshield Glass + Molded Black Rubber Gasket (matches reference photo!)
+    const wsRows = 10;
+    const wsCols = 22;
+    const wsGrid = [];
+    for (let r = 0; r <= wsRows; r++) {
+      const v = r / wsRows; // 0 = cowl, 1 = roof header
+      const y = THREE.MathUtils.lerp(cowlY + 0.6, roofBaseY - 0.4, v);
+      const zBase = THREE.MathUtils.lerp(cowlZ - 0.5, roofFrontZ + 0.4, v);
+      const hw = THREE.MathUtils.lerp(halfBeltW - 1.9, halfRoofW - 1.5, v);
+      const row = [];
+      for (let c = 0; c <= wsCols; c++) {
+        const u = (c / wsCols) * 2 - 1;
+        const x = u * hw;
+        const bow = (1 - u * u) * 0.75;
+        row.push(new THREE.Vector3(x, y, zBase + bow));
+      }
+      wsGrid.push(row);
+    }
+    const wsGlass = new THREE.Mesh(buildSurfaceGrid(wsGrid, false), windshieldMat);
+    cabGroup.add(wsGlass);
+
+    // Molded Black Rubber Windshield Gasket Perimeter with Rounded Corners!
+    const gasketPts = [];
+    const pushGasket = (u, v) => {
+      const y = THREE.MathUtils.lerp(cowlY + 0.45, roofBaseY - 0.25, v);
+      const zBase = THREE.MathUtils.lerp(cowlZ - 0.42, roofFrontZ + 0.48, v);
+      const hw = THREE.MathUtils.lerp(halfBeltW - 1.55, halfRoofW - 1.15, v);
+      const x = u * hw;
+      const bow = (1 - u * u) * 0.78;
+      gasketPts.push(new THREE.Vector3(x, y, zBase + bow));
+    };
+    // Trace rounded perimeter smoothly
+    for (let i = 0; i <= 10; i++) pushGasket(-0.88 + (1.76 * i) / 10, 0.0);
+    pushGasket(0.96, 0.04);
+    pushGasket(1.0, 0.14);
+    for (let i = 1; i <= 8; i++) pushGasket(1.0, 0.14 + (0.72 * i) / 8);
+    pushGasket(0.95, 0.96);
+    pushGasket(0.86, 1.0);
+    for (let i = 1; i <= 10; i++) pushGasket(0.86 - (1.72 * i) / 10, 1.0);
+    pushGasket(-0.95, 0.96);
+    pushGasket(-1.0, 0.86);
+    for (let i = 1; i <= 8; i++) pushGasket(-1.0, 0.86 - (0.72 * i) / 8);
+    pushGasket(-0.96, 0.04);
+    const gasketMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(gasketPts, true), 96, 0.62, 8, true),
+      darkTrimMat
+    );
+    cabGroup.add(gasketMesh);
+
+    // Sculpted Crowned S110P Roof Cap (Lofted smooth dome reaching Y = 69.5"!)
+    const roofRows = 12;
+    const roofCols = 18;
+    const roofGrid = [];
+    for (let r = 0; r <= roofRows; r++) {
+      const tz = r / roofRows; // 0 = rear (-24.6"), 1 = front windshield header (+13.2")
+      const zBase = THREE.MathUtils.lerp(cabBackZ + 0.2, roofFrontZ + 0.8, tz);
+      // Slight longitudinal crown + rounded front windshield brow & rear drop-off
+      const frontDrop = Math.pow(Math.max(0, (tz - 0.72) / 0.28), 2.1) * 1.9;
+      const rearDrop = Math.pow(Math.max(0, (0.14 - tz) / 0.14), 2.0) * 0.95;
+      const row = [];
+      for (let c = 0; c <= roofCols; c++) {
+        const u = (c / roofCols) * 2 - 1;
+        const x = u * (halfRoofW - 0.15);
+        // Smooth transverse roof dome (center reaches 69.5", shoulders roll smoothly to 66.8")
+        const edgeRoll = Math.pow(Math.abs(u), 2.6) * 2.55;
+        const y = roofCrownY - edgeRoll - frontDrop - rearDrop;
+        const z = zBase + (tz > 0.5 ? (1 - u * u) * 0.72 * (tz - 0.5) * 2 : 0);
+        row.push(new THREE.Vector3(x, y, z));
+      }
+      roofGrid.push(row);
+    }
+    const roofMesh = new THREE.Mesh(buildSurfaceGrid(roofGrid, true), fireRedMat);
+    roofMesh.castShadow = true;
+    roofMesh.receiveShadow = true;
+    cabGroup.add(roofMesh);
+
+    // Subtle rain drip-rail trim along upper roof edges
+    for (const side of [-1, 1]) {
+      const drip = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 36.5), fireRedMat);
+      drip.position.set(side * (halfRoofW + 0.05), roofBaseY + 0.45, -6.2);
+      cabGroup.add(drip);
+    }
+
+    // Rear Upper Cab Bulkhead Framing Rounded-Corner Rear Window
+    const rearWallShape = new THREE.Shape();
+    rearWallShape.moveTo(-(halfBeltW - 1.2), cowlY);
+    rearWallShape.lineTo(halfBeltW - 1.2, cowlY);
+    rearWallShape.lineTo(halfRoofW - 0.8, roofBaseY + 0.6);
+    rearWallShape.lineTo(-(halfRoofW - 0.8), roofBaseY + 0.6);
+    rearWallShape.closePath();
+
+    // Rounded rectangular rear cab window cutout (39" × 17.5")
+    const rwHole = new THREE.Path();
+    const rhw = 19.2;
+    const rby = 46.8;
+    const rty = 63.6;
+    const rr = 2.0;
+    rwHole.moveTo(-rhw + rr, rby);
+    rwHole.lineTo(rhw - rr, rby);
+    rwHole.quadraticCurveTo(rhw, rby, rhw, rby + rr);
+    rwHole.lineTo(rhw, rty - rr);
+    rwHole.quadraticCurveTo(rhw, rty, rhw - rr, rty);
+    rwHole.lineTo(-rhw + rr, rty);
+    rwHole.quadraticCurveTo(-rhw, rty, -rhw, rty - rr);
+    rwHole.lineTo(-rhw, rby + rr);
+    rwHole.quadraticCurveTo(-rhw, rby, -rhw + rr, rby);
+    rearWallShape.holes.push(rwHole);
+
+    const rearUpperGeo = new THREE.ExtrudeGeometry(rearWallShape, { depth: 1.4, bevelEnabled: false });
+    const rearUpperWall = new THREE.Mesh(rearUpperGeo, fireRedMat);
+    rearUpperWall.position.z = cabBackZ + 0.4;
+    rearUpperWall.castShadow = true;
+    cabGroup.add(rearUpperWall);
+
+    const rearGlass = new THREE.Mesh(new THREE.PlaneGeometry(38.6, 17.0), windshieldMat);
+    rearGlass.position.set(0, 55.2, cabBackZ + 1.1);
+    cabGroup.add(rearGlass);
+
+    // Twin Detailed RHD Windshield Wipers along Cowl
+    for (const wx of [-11.5, 8.2]) {
+      const pivot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 0.85, 10), darkTrimMat);
+      pivot.rotation.x = Math.PI / 2;
+      pivot.position.set(wx + 6.4, cowlY + 1.2, cowlZ + 0.15);
+      cabGroup.add(pivot);
+
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(15.2, 0.52, 0.42), darkTrimMat);
+      arm.position.set(wx, cowlY + 2.4, cowlZ - 0.15);
+      arm.rotation.z = 0.13;
+      cabGroup.add(arm);
+    }
+  }
+
+  // 6. AUTHENTIC RHD CAB INTERIOR (Visible Through Clear Glass — Matches reference photo!)
+  {
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(49.5, 7.2, 11.5), dashMat);
+    dash.position.set(0, 40.5, 13.5);
+    cabGroup.add(dash);
+
+    const gaugeHood = new THREE.Mesh(new THREE.BoxGeometry(14.5, 4.4, 7.0), dashMat);
+    gaugeHood.position.set(-12.5, 44.8, 12.2);
+    cabGroup.add(gaugeHood);
+
+    const steerRim = new THREE.Mesh(new THREE.TorusGeometry(6.3, 0.62, 12, 28), dashMat);
+    steerRim.position.set(-12.5, 45.2, 7.6);
+    steerRim.rotation.x = Math.PI / 2 - 0.52;
+    cabGroup.add(steerRim);
+
+    const steerHub = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 1.8, 16), dashMat);
+    steerHub.position.set(-12.5, 45.2, 7.6);
+    steerHub.rotation.x = -0.52;
+    cabGroup.add(steerHub);
+
+    // Interior Rearview Mirror + Sun Visors under Roof Header
+    const rvMirror = new THREE.Mesh(new THREE.BoxGeometry(8.6, 2.2, 1.0), dashMat);
+    rvMirror.position.set(0, 63.4, 12.4);
+    cabGroup.add(rvMirror);
+
+    const rvStalk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 3.2, 8), dashMat);
+    rvStalk.position.set(0, 65.2, 12.2);
+    cabGroup.add(rvStalk);
+
+    // Sculpted Twin Grey Cloth Seats + Rounded Pill Headrests (exact match to reference photo!)
+    const hrShape = makeRoundedRectShape(9.4, 6.2, 1.8);
+    const hrGeo = new THREE.ExtrudeGeometry(hrShape, {
+      depth: 2.3,
+      bevelEnabled: true,
+      bevelThickness: 0.78,
       bevelSize: 0.65,
       bevelSegments: 4,
     });
-    const headrest = new THREE.Mesh(hrGeo, interiorSeatMat);
-    headrest.position.set(side * 12.8, 49.2, -14.2);
-    cabGroup.add(headrest);
 
-    for (const px of [-2.2, 2.2]) {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 4.2, 8), chromeMat);
-      post.position.set(side * 12.8 + px, 45.8, -13.1);
+    for (const side of [-1, 1]) {
+      const seatCushion = new THREE.Mesh(new THREE.BoxGeometry(17.8, 4.2, 17.5), interiorSeatMat);
+      seatCushion.position.set(side * 12.8, 28.5, -5.0);
+      cabGroup.add(seatCushion);
+
+      const seatBack = new THREE.Mesh(new THREE.BoxGeometry(17.6, 19.5, 4.0), interiorSeatMat);
+      seatBack.position.set(side * 12.8, 39.8, -14.8);
+      seatBack.rotation.x = -0.10;
+      cabGroup.add(seatBack);
+
+      const headrest = new THREE.Mesh(hrGeo, interiorSeatMat);
+      headrest.position.set(side * 12.8, 54.0, -16.2);
+      cabGroup.add(headrest);
+
+      for (const px of [-2.25, 2.25]) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 4.8, 8), chromeMat);
+        post.position.set(side * 12.8 + px, 50.0, -15.0);
+        cabGroup.add(post);
+      }
+    }
+  }
+
+  // =========================================================================
+  // 7. AUTHENTIC SHOUBUSHA FIRE TRUCK REAR UTILITY BODY (Z = -26.0" to -105.9")
+  // Exact 129.7" overall length, rear wheel-arch cutouts, recessed equipment
+  // lockers with latches, diamond-plate rear step bumper & tall fire ladder rack!
+  // =========================================================================
+  {
+    const bedFrontZ = -26.0;
+    const bedRearZ = -102.8;
+    const bedLen = bedFrontZ - bedRearZ; // 76.8" utility body
+    const bedMidZ = (bedFrontZ + bedRearZ) / 2;
+
+    // Main Utility Deck Floor + Lower Diamond-Plate Pump Deck Surface
+    const bedFloor = new THREE.Mesh(new THREE.BoxGeometry(halfBeltW * 2, 3.6, bedLen), fireRedMat);
+    bedFloor.position.set(0, 20.6, bedMidZ);
+    bedFloor.castShadow = true;
+    bedFloor.receiveShadow = true;
+    cabGroup.add(bedFloor);
+
+    const centerDeckPlate = new THREE.Mesh(new THREE.BoxGeometry(40.5, 0.4, bedLen - 2.0), diamondStepMat);
+    centerDeckPlate.position.set(0, 22.5, bedMidZ);
+    centerDeckPlate.receiveShadow = true;
+    cabGroup.add(centerDeckPlate);
+
+    // Sculpted Rear Side Utility Body with Authentic Semicircular Rear Wheel-Arch Cutouts!
+    const rearSideShape = new THREE.Shape();
+    // Shape X = Z (-102.8 to -26.0), Shape Y = Y (16.2 bottom skirt to 42.2 top locker rail)
+    rearSideShape.moveTo(bedRearZ, 16.4);
+    rearSideShape.lineTo(-87.4, 16.4);
+    // Semicircular rear wheel-arch cutout centered at rear axle (Z = -74.8", Y = 10.6"), R = 12.8"
+    rearSideShape.absarc(-74.8, 10.6, 12.8, Math.PI - 0.46, 0.46, true);
+    rearSideShape.lineTo(-62.2, 16.4);
+    rearSideShape.lineTo(bedFrontZ, 16.4);
+    rearSideShape.lineTo(bedFrontZ, 42.2);
+    rearSideShape.lineTo(bedRearZ, 42.2);
+    rearSideShape.closePath();
+
+    const rearSideGeo = new THREE.ExtrudeGeometry(rearSideShape, {
+      depth: 6.4,
+      bevelEnabled: true,
+      bevelThickness: 0.35,
+      bevelSize: 0.3,
+      bevelSegments: 3,
+      curveSegments: 18,
+    });
+    rearSideGeo.rotateY(-Math.PI / 2);
+
+    for (const side of [-1, 1]) {
+      const sideBody = new THREE.Mesh(rearSideGeo, fireRedMat);
+      sideBody.position.x = side < 0 ? -halfBeltW + 6.75 : halfBeltW - 0.35;
+      sideBody.castShadow = true;
+      sideBody.receiveShadow = true;
+      cabGroup.add(sideBody);
+
+      // Black rubber rear wheel-arch lip + inner wheelhouse drum + rear mudflap
+      cabGroup.add(
+        buildWheelArchFlare(side * (halfBeltW + 0.05), -74.8, 10.6, 12.85, 0.46, Math.PI - 0.46, 0.46, darkTrimMat)
+      );
+
+      const rearWell = new THREE.Mesh(
+        new THREE.CylinderGeometry(12.2, 12.2, 7.6, 20, 1, true, 0.18, Math.PI - 0.36),
+        undercoatMat
+      );
+      rearWell.rotation.z = Math.PI / 2;
+      rearWell.position.set(side * 23.6, 10.6, -74.8);
+      cabGroup.add(rearWell);
+
+      const rearFlap = new THREE.Mesh(new THREE.BoxGeometry(6.8, 6.8, 0.35), rubberBootMat);
+      rearFlap.position.set(side * 24.0, 10.8, -88.2);
+      cabGroup.add(rearFlap);
+
+      // Equipment Locker Doors (Forward Tall Locker, Over-Wheel Upper Locker, Rear Locker)
+      const lockers = [
+        { z: -43.5, w: 28.0, h: 21.0, y: 29.5 },
+        { z: -74.8, w: 24.0, h: 13.5, y: 33.8 },
+        { z: -95.2, w: 12.0, h: 20.5, y: 29.8 },
+      ];
+      for (const lk of lockers) {
+        // Dark crisp door perimeter outline
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(0.18, lk.h, lk.w), seamLineMat);
+        frame.position.set(side * (halfBeltW + 0.02), lk.y, lk.z);
+        cabGroup.add(frame);
+
+        const doorPanel = new THREE.Mesh(new THREE.BoxGeometry(0.24, lk.h - 0.55, lk.w - 0.55), fireRedMat);
+        doorPanel.position.set(side * (halfBeltW + 0.06), lk.y, lk.z);
+        cabGroup.add(doorPanel);
+
+        // Recessed chrome paddle latch
+        const latch = new THREE.Mesh(new THREE.BoxGeometry(0.35, 2.2, 3.0), chromeMat);
+        latch.position.set(side * (halfBeltW + 0.18), lk.y + 1.0, lk.z);
+        cabGroup.add(latch);
+      }
+
+      // Brushed aluminum diamond-plate top locker trim cap
+      const topTrim = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.45, bedLen), diamondStepMat);
+      topTrim.position.set(side * (halfBeltW - 3.4), 42.6, bedMidZ);
+      cabGroup.add(topTrim);
+
+      // Polished stainless side grab rails + stanchions
+      const grabRail = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 70.0, 12), chromeMat);
+      grabRail.rotation.x = Math.PI / 2;
+      grabRail.position.set(side * (halfBeltW - 2.6), 46.8, bedMidZ);
+      cabGroup.add(grabRail);
+
+      for (const sz of [-31, -64.4, -98]) {
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 4.2, 10), chromeMat);
+        st.position.set(side * (halfBeltW - 2.6), 44.7, sz);
+        cabGroup.add(st);
+      }
+
+      // Rear 3-Chamber JDM Taillight Cluster (Red brake + Amber turn + White reverse)
+      const tailHousing = new THREE.Mesh(new THREE.BoxGeometry(10.8, 3.8, 1.0), darkTrimMat);
+      tailHousing.position.set(side * 19.2, 23.6, bedRearZ - 0.35);
+      cabGroup.add(tailHousing);
+
+      const redTail = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.0, 1.15), tailRedLensMat);
+      redTail.position.set(side * 22.0, 23.6, bedRearZ - 0.42);
+      cabGroup.add(redTail);
+
+      const ambTail = new THREE.Mesh(new THREE.BoxGeometry(3.0, 3.0, 1.15), amberLensMat);
+      ambTail.position.set(side * 18.2, 23.6, bedRearZ - 0.42);
+      cabGroup.add(ambTail);
+
+      const revTail = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.0, 1.15), reverseLensMat);
+      revTail.position.set(side * 15.3, 23.6, bedRearZ - 0.42);
+      cabGroup.add(revTail);
+    }
+
+    // Rear lower tailgate / pump-deck bulkhead + brushed diamond-plate step bumper (Z = -105.9")
+    const rearSkirt = new THREE.Mesh(new THREE.BoxGeometry(halfBeltW * 2 - 12.8, 9.5, 1.6), fireRedMat);
+    rearSkirt.position.set(0, 24.5, bedRearZ + 0.8);
+    cabGroup.add(rearSkirt);
+
+    const rearStep = new THREE.Mesh(new THREE.BoxGeometry(halfBeltW * 2 + 0.8, 2.5, 6.2), diamondStepMat);
+    rearStep.position.set(0, 18.4, -104.2);
+    rearStep.castShadow = true;
+    cabGroup.add(rearStep);
+
+    // Tall Red Tubular Steel Fire Headache / Ladder Rack (Visible Through Rear Cab Window in Photo!)
+    const rackZ = -27.2;
+    for (const rx of [-24.5, 24.5]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 50.0, 12), fireRedMat);
+      post.position.set(rx, 47.2, rackZ);
+      post.castShadow = true;
       cabGroup.add(post);
     }
-  }
-
-  // --- DETAILED FIRE TRUCK (SHOUBUSHA) REAR UTILITY BODY & RACK ---
-  const bedFloor = new THREE.Mesh(new THREE.BoxGeometry(cabW, 3.6, 77.5), fireRedMat);
-  bedFloor.position.set(0, 19.0, -63.0);
-  bedFloor.castShadow = true;
-  bedFloor.receiveShadow = true;
-  cabGroup.add(bedFloor);
-
-  // Rear brushed aluminum diamond-plate step bumper
-  const rearStep = new THREE.Mesh(new THREE.BoxGeometry(cabW + 0.8, 2.4, 6.2), diamondStepMat);
-  rearStep.position.set(0, 17.8, -104.0);
-  rearStep.castShadow = true;
-  cabGroup.add(rearStep);
-
-  for (const side of [-1, 1]) {
-    // Side fire-equipment utility compartment lockers
-    const sideBox = new THREE.Mesh(new THREE.BoxGeometry(6.2, 16.5, 75.5), fireRedMat);
-    sideBox.position.set(side * (cabW / 2 - 3.1), 28.8, -63.0);
-    sideBox.castShadow = true;
-    cabGroup.add(sideBox);
-
-    // Stainless paddle latches & compartment door seams
-    for (const lz of [-38, -63, -88]) {
-      const latch = new THREE.Mesh(new THREE.BoxGeometry(0.45, 2.2, 3.0), chromeMat);
-      latch.position.set(side * (cabW / 2 + 0.1), 29.0, lz);
-      cabGroup.add(latch);
-
-      const seam = new THREE.Mesh(new THREE.BoxGeometry(0.2, 14.5, 0.25), seamLineMat);
-      seam.position.set(side * (cabW / 2 + 0.05), 28.8, lz + 12.0);
-      cabGroup.add(seam);
+    for (const ry of [48.5, 58.2, 67.5, 72.0]) {
+      const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 50.4, 12), fireRedMat);
+      bar.rotation.z = Math.PI / 2;
+      bar.position.set(0, ry, rackZ);
+      cabGroup.add(bar);
     }
-
-    // Polished stainless top side grab rails with stanchions
-    const grabRail = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 70.0, 12), chromeMat);
-    grabRail.rotation.x = Math.PI / 2;
-    grabRail.position.set(side * (cabW / 2 - 2.6), 40.5, -63.0);
-    cabGroup.add(grabRail);
-
-    for (const sz of [-30, -63, -96]) {
-      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 4.0, 10), chromeMat);
-      st.position.set(side * (cabW / 2 - 2.6), 38.6, sz);
-      cabGroup.add(st);
+    // Vertical headache-rack protective slats seen right through the rear window in reference photo!
+    for (const vx of [-11.5, 0.0, 11.5]) {
+      const slat = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 23.5, 10), fireRedMat);
+      slat.position.set(vx, 60.2, rackZ);
+      cabGroup.add(slat);
     }
-
-    // Rear red/amber taillight cluster
-    const tail = new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.2, 1.2), tailRedLensMat);
-    tail.position.set(side * 19.5, 21.8, -101.8);
-    cabGroup.add(tail);
+    // Curved red fire hose-reel / bell hoop on driver's upper-right edge (exact match to reference photo!)
+    const hoseArc = new THREE.Mesh(new THREE.TorusGeometry(6.6, 0.95, 12, 24, Math.PI), fireRedMat);
+    hoseArc.position.set(-24.8, 63.8, rackZ);
+    hoseArc.rotation.z = Math.PI / 2;
+    cabGroup.add(hoseArc);
   }
-
-  // Red Steel Fire-Truck Headache / Ladder Rack Behind Cab (visible through cab rear window!)
-  for (const rx of [-25.5, 25.5]) {
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 44.5, 12), fireRedMat);
-    post.position.set(rx, 41.2, -25.5);
-    post.castShadow = true;
-    cabGroup.add(post);
-  }
-  for (const ry of [43.5, 52.5, 63.0]) {
-    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 52.0, 12), fireRedMat);
-    bar.rotation.z = Math.PI / 2;
-    bar.position.set(0, ry, -25.5);
-    cabGroup.add(bar);
-  }
-  // Curved red hose-reel/bell hoop visible on driver's upper-right edge in photo!
-  const hoseArc = new THREE.Mesh(new THREE.TorusGeometry(6.2, 0.95, 12, 22, Math.PI), fireRedMat);
-  hoseArc.position.set(-25.0, 56.5, -25.5);
-  hoseArc.rotation.z = Math.PI / 2;
-  cabGroup.add(hoseArc);
 
   // --- REALISTIC REAR BALLAST SANDBAGS ---
   function updateBallast(ballastLb) {
@@ -3754,7 +4340,7 @@ function createHijetModel(params) {
 
     const bagCount = Math.max(1, Math.round(ballastLb / 50));
     const bagGeo = new THREE.SphereGeometry(1, 16, 12);
-    bagGeo.scale(5.8, 2.0, 6.8);
+    bagGeo.scale(5.6, 2.0, 6.6);
 
     const cols = 3;
     for (let i = 0; i < bagCount; i++) {
@@ -3763,7 +4349,7 @@ function createHijetModel(params) {
       const col = idx % cols;
       const row = Math.floor(idx / cols);
       const bag = new THREE.Mesh(bagGeo, sandbagMat);
-      bag.position.set((col - 1) * 12.2, 22.6 + layer * 3.6, -90.5 + row * 12.8);
+      bag.position.set((col - 1) * 11.8, 24.5 + layer * 3.6, -91.5 + row * 13.0);
       bag.rotation.y = ((i * 37) % 11 - 5) * 0.025;
       bag.castShadow = true;
       bag.receiveShadow = true;
@@ -3787,10 +4373,10 @@ function createHijetModel(params) {
         dimensions: `Rate: ${springRateLbIn} lb/in per side | Plow-on drop: ~${plowSagIn.toFixed(2)}" | Empty static comp.: ~${emptyCompIn.toFixed(2)}"`,
         notes:
           springRateLbIn >= 325
-            ? 'Dedicated snowplow rate (minimal nose-dive). Verify shorter free length (~8"–10") so unloaded struts do not top out or over-angle CV joints, seat flat ends on flat perches or 2.5" threaded coilover sleeves, and check coil bind vs. bump stop.'
+            ? 'Dedicated snowplow rate (minimal nose-dive). Install & settle springs FIRST before cutting Part C drop hangers! Verify shorter free length (~8"–10") to avoid unloaded strut top-out & steep CV angles, seat flat ends on flat perches or 2.5" threaded sleeves, and check coil bind vs. bump stop.'
             : springRateLbIn >= 220
               ? 'Balanced heavy-duty Kei plow spring rate. Confirm perch alignment, upper strut bearing rotation, and bump-stop clearance.'
-              : 'WARNING: Near stock S110P rate (~115–130 lb/in) — will sag severely and coil-bind when lifting a Blizzard LT plow!',
+              : 'WARNING: Near stock S110P rate (~115–130 lb/in) — will sag severely and coil-bind when lifting a Blizzard 680UTV plow!',
       };
     }
   }
@@ -3802,13 +4388,22 @@ function createHijetModel(params) {
     }
     cabGroup.visible = true;
     const ghost = mode === 'ghost';
-    for (const mat of [fireRedMat, valanceRedMat, darkTrimMat, interiorSeatMat, dashMat]) {
+    for (const mat of [
+      fireRedMat,
+      valanceRedMat,
+      undercoatMat,
+      darkTrimMat,
+      seamLineMat,
+      interiorSeatMat,
+      dashMat,
+      diamondStepMat,
+    ]) {
       mat.transparent = ghost;
-      mat.opacity = ghost ? 0.22 : 1.0;
+      mat.opacity = ghost ? 0.20 : 1.0;
       mat.depthWrite = !ghost;
       mat.needsUpdate = true;
     }
-    windshieldMat.opacity = ghost ? 0.1 : 0.34;
+    windshieldMat.opacity = ghost ? 0.08 : 0.30;
   }
 
   rebuildFrameRails(params.frameOuterW);
@@ -5384,7 +5979,7 @@ function initApp() {
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.5, 1200);
-  camera.position.set(128, 46, 86);
+  camera.position.set(138, 52, 94);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -5392,7 +5987,7 @@ function initApp() {
   controls.minDistance = 22;
   controls.maxDistance = 360;
   controls.maxPolarAngle = Math.PI * 0.58;
-  controls.target.set(0, 22, -6);
+  controls.target.set(0, 28, -12);
   controls.update();
 
   // --- PROCEDURAL WORKSHOP ENVIRONMENT, SOFTBOX IBL & 4-POST LIFT ---
@@ -5607,11 +6202,11 @@ function initApp() {
 
   // --- SMOOTH CAMERA VIEW PRESETS ---
   const CAMERA_PRESETS = {
-    iso: { pos: [128, 46, 86], target: [0, 22, -6] },
-    shop: { pos: [-12, 46, 132], target: [0, 24, 10] }, // Matches angle of user's garage photo!
+    iso: { pos: [138, 52, 94], target: [0, 28, -12] },
+    shop: { pos: [-10, 52, 140], target: [0, 28, 8] }, // Matches angle of shop photo!
     adapter: { pos: [54, 24, 52], target: [0, 14, 14] },
     underbody: { pos: [30, 4, 42], target: [0, 13, 6] },
-    side: { pos: [178, 28, -14], target: [0, 22, -14] },
+    side: { pos: [192, 34, -18], target: [0, 28, -18] },
     exploded: { pos: [98, 46, 108], target: [0, 14, 22] },
     hydraulics: { pos: [34, 38, 66], target: [0, 15, 32] },
   };
